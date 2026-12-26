@@ -50,7 +50,7 @@ else:
     m = metrics(x)
     fmt = ["{:,.0f}", "INR {:,.0f}", "INR {:,.2f}", "INR {:,.2f}", "{:.2f}%", "{:.2f}%"]
     for col, (name, value), f_ in zip(st.columns(6), m.items(), fmt):
-        col.metric(name.replace(" %", ""), f_.format(value))
+        col.metric(name.replace(" %", ""), f"INR {value/1e7:.2f} Cr" if name == "GMV" and value >= 1e7 else f_.format(value))
     st.subheader("Weekly trend (night launched in W9)")
     measure = st.selectbox("Measure", list(m))
     st.bar_chart(pd.Series({w: metrics(g)[measure] for w, g in trend.groupby("week")}, name=measure))
